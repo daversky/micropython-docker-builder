@@ -2,7 +2,7 @@
 set -e
 
 
-=${ESP_IDF_PATH:-/opt/esp-idf}
+ESP_IDF_PATH=${ESP_IDF_PATH:-/opt/esp-idf}
 MICROPYTHON_DIR=${MICROPYTHON_DIR:-/opt/micropython}
 
 echo "--- MicroPython Build Starter ---"
