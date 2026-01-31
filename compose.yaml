@@ -1,0 +1,15 @@
+services:
+  build:
+    image: "build-mpy:1.26"
+    build:
+      context: "./docker"
+      dockerfile: "Dockerfile"
+    container_name: "micropython-build"
+    environment:
+      BUILD_VERBOSE: 1
+      BOARD: "ESP32_GENERIC"
+      USER_C_MODULES: "/opt/micropython/CUSTOM_MODULES"
+    volumes:
+      - "./build-ESP32_GENERIC:/opt/micropython/ports/esp32/build-ESP32_GENERIC"
+      - "./CUSTOM_MODULES:/opt/micropython/CUSTOM_MODULES"
+    command: "'make -C ports/esp32 all'"
