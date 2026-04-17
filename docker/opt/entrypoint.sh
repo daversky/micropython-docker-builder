@@ -1,12 +1,10 @@
 #!/bin/bash
 set -e
 
-
 ESP_IDF_PATH=${ESP_IDF_PATH:-/opt/esp-idf}
 MICROPYTHON_DIR=${MICROPYTHON_DIR:-/opt/micropython}
 
 echo "--- MicroPython Build Starter ---"
-
 if [[ "$BOARD" == ESP32* ]] || [[ "$@" == *"ports/esp32"* ]]; then
     if [ -f "${ESP_IDF_PATH}/export.sh" ]; then
         source "${ESP_IDF_PATH}/export.sh" > /dev/null 2>&1
@@ -32,5 +30,6 @@ trap fix_permissions EXIT
 
 CMD=$(echo "$@" | sed "s/^'//;s/'$//")
 
+echo "------------------------------------------------------------------------------------------------------------------"
 echo "[RUN] $CMD"
 exec bash -c "$CMD"

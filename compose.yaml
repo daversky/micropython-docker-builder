@@ -1,15 +1,20 @@
 services:
   build:
-    image: "build-mpy:1.26"
+    image: "build-mpy:1.24"
     build:
       context: "./docker"
-      dockerfile: "Dockerfile"
-    container_name: "build-micropython"
+      dockerfile: "Dockerfile.v1.24"
+    container_name: "build"
     environment:
+      USER_C_MODULES: "/opt/micropython/CUSTOM_MODULES/micropython.cmake"
+      CFLAGS_EXTRA: "-DMICROPY_PY_BLUETOOTH=0 -DMICROPY_PY_BERKELEY_DB=0"
       BUILD_VERBOSE: 1
-      BOARD: "ESP32_GENERIC"
-      USER_C_MODULES: "/opt/micropython/CUSTOM_MODULES"
+#      BOARD: "RPI_PICO"
+      BOARD: "ESP32_GENERIC_C3"
     volumes:
-      - "./build-ESP32_GENERIC:/opt/micropython/ports/esp32/build-ESP32_GENERIC"
+      - "./build/ESP32_GENERIC_C3:/opt/micropython/ports/esp32/build-ESP32_GENERIC_C3"
+      - "./build/ESP32_GENERIC:/opt/micropython/ports/esp32/build-ESP32_GENERIC"
+      - "./build/RPI_PICO:/opt/micropython/ports/rp2/build-RPI_PICO"
       - "./CUSTOM_MODULES:/opt/micropython/CUSTOM_MODULES"
-    command: "'make -C ports/esp32 all'"
+    command: "'make -j4 -C ports/esp32 all'"
+#    command: "'make -j4 -C ports/rp2 all'"
