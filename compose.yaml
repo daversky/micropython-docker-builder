@@ -16,5 +16,5 @@ services:
       - "./build/ESP32_GENERIC:/opt/micropython/ports/esp32/build-ESP32_GENERIC"
       - "./build/RPI_PICO:/opt/micropython/ports/rp2/build-RPI_PICO"
       - "./CUSTOM_MODULES:/opt/micropython/CUSTOM_MODULES"
-    command: "'make -j4 -C ports/esp32 all'"
-#    command: "'make -j4 -C ports/rp2 all'"
+    command: "'make -j8 -C ports/esp32 all'"
+#    command: "'make -j8 -C ports/rp2 all'"
