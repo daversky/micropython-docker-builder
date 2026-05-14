@@ -15,7 +15,7 @@ RUN apt update && \
 
 ENV ESP_IDF_PATH="/opt/esp-idf" \
     MICROPYTHON_DIR="/opt/micropython" \
-    ESP_IDF_BRANCH="v5.5.4" \
+    ESP_IDF_BRANCH="v5.5.1" \
     MICROPYTHON_BRANCH="v1.28.0" \
     PICO_SDK_PATH="/opt/micropython/lib/pico-sdk"
 
