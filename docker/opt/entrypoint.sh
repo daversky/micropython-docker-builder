@@ -21,7 +21,7 @@ if [ -d "${BUILD_DIR}" ]; then
     cd "${BUILD_DIR}"
 fi
 
-fix_permissions() {
+function fix_permissions() {
     if [ -n "$HOST_UID" ]; then
         chown -R "$HOST_UID:$HOST_GID" . 2>/dev/null || true
     fi
@@ -32,4 +32,5 @@ CMD=$(echo "$@" | sed "s/^'//;s/'$//")
 
 echo "------------------------------------------------------------------------------------------------------------------"
 echo "[RUN] $CMD"
-exec bash -c "$CMD"
+#exec bash -c "$CMD"
+$CMD

@@ -14,19 +14,20 @@ RUN apt update && \
     rm -rf /var/lib/apt/lists/*
 
 ENV ESP_IDF_PATH="/opt/esp-idf" \
-    MICROPYTHON_DIR="/opt/micropython" \
-    ESP_IDF_BRANCH="v5.5.1" \
-    MICROPYTHON_BRANCH="v1.28.0" \
-    PICO_SDK_PATH="/opt/micropython/lib/pico-sdk"
+    ESP_IDF_BRANCH="v5.5.1"
 
 ENV PATH="${ESP_IDF_PATH}/tools:${PATH}"
 
 RUN mkdir -pv ${ESP_IDF_PATH} && cd ${ESP_IDF_PATH} && \
     git clone --recursive https://github.com/espressif/esp-idf.git . -b ${ESP_IDF_BRANCH} && \
-    ./install.sh esp32,esp32s3,esp32c3 && \
+    ./install.sh && \
     rm -rf /root/.espressif/dist && \
     rm -rf ${ESP_IDF_PATH}/examples && \
     rm -rf ${ESP_IDF_PATH}/docs
+
+ENV MICROPYTHON_DIR="/opt/micropython" \
+    MICROPYTHON_BRANCH="v1.28.0" \
+    PICO_SDK_PATH="/opt/micropython/lib/pico-sdk"
 
 RUN mkdir -pv ${MICROPYTHON_DIR} && \
     cd ${MICROPYTHON_DIR} && \
