@@ -1,23 +1,43 @@
 services:
-  build:
-    image: "build-mpy:1.28"
+  micropython:
+    image: "build-mpy:master"
     build:
       context: "./docker"
-      dockerfile: "Dockerfile.v1.28"
+      dockerfile: "Dockerfile"
     container_name: "build"
     environment:
-      USER_C_MODULES: "/opt/micropython/CUSTOM_MODULES/micropython.cmake"
-      CFLAGS_EXTRA: "-DMICROPY_PY_BLUETOOTH=0 -DMICROPY_PY_BERKELEY_DB=0 -O2"
-      BUILD_VERBOSE: 1
-      BOARD: "RPI_PICO"
-#      BOARD: "ESP32_GENERIC_С3"
-#      BOARD: "ESP32_GENERIC_S3"
-#      BOARD_VARIANT: "FLASH_4M"
+      BUILD_VERBOSE: 0
+      USER_C_MODULES: "/opt/micropython/USER_C_MODULES/micropython.cmake"
+#      MICROPY_PY_UTFT: 1
+#      MICROPY_PY_UCOMPASS: 0
+#      MICROPY_PY_UGPS: 0
+      MICROPY_PY_BLUETOOTH: 0
+      MICROPY_PY_NETWORK: 0
+#      MICROPY_PY_BTREE: 0
+      IDFPY_FLAGS: "-DMICROPY_PY_UTFT=1 -DMICROPY_PY_UGPS=0 -DMICROPY_PY_UCOMPASS=0"
+    command: "esp32"
     volumes:
-      - "/mnt/c/WORK/build-RPI_PICO:/opt/micropython/ports/rp2/build-RPI_PICO"
-      - "/mnt/c/WORK/build-ESP32_GENERIC_C3:/opt/micropython/ports/esp32/build-ESP32_GENERIC_C3"
-      - "/mnt/c/WORK/build-ESP32_GENERIC_S3:/opt/micropython/ports/esp32/build-ESP32_GENERIC_S3"
-      - "/mnt/c/WORK/build-ESP32_GENERIC_S3-FLASH_4M:/opt/micropython/ports/esp32/build-ESP32_GENERIC_S3-FLASH_4M"
-      - "./CUSTOM_MODULES:/opt/micropython/CUSTOM_MODULES"
-#    command: "'make -j8 -C ports/esp32 submodules all'"
-    command: "'make -j8 -C ports/rp2 all'"
+      - "./docker/opt/entrypoint.sh:/opt/entrypoint.sh"
+      - "./USER_C_MODULES:/opt/micropython/USER_C_MODULES"
+      - "/mnt/c/WORK/HOME/build/build-RPI_PICO:/opt/micropython/ports/rp2/build-RPI_PICO"
+      - "/mnt/c/WORK/HOME/build/build-ESP32_GENERIC_C3:/opt/micropython/ports/esp32/build-ESP32_GENERIC_C3"
+      - "/mnt/c/WORK/HOME/build/build-ESP32_GENERIC_S3:/opt/micropython/ports/esp32/build-ESP32_GENERIC_S3"
+      - "/mnt/c/WORK/HOME/build/build-ESP32_GENERIC:/opt/micropython/ports/esp32/build-ESP32_GENERIC"
+
+#  lvgl:
+#    image: "build-lvgl-mpy:master"
+#    build:
+#      context: "./docker"
+#      dockerfile: "Dockerfile.lvgl"
+#    container_name: "build-lvgl"
+#    command: "python3 make.py esp32 --debug BOARD=ESP32_GENERIC_C3 DISPLAY=st7796 DISPLAY=st7789 DISPLAY=st7735 DISPLAY=gc9a01"
+#    volumes:
+#      - "./CUSTOM_MODULES/:/opt/micropython/ext_mod/CUSTOM_MODULES"
+#      - "/mnt/c/WORK/build:/opt/micropython/build"
+#      - "/mnt/c/WORK/build-ESP32_GENERIC_C3:/opt/micropython/lib/micropython/ports/esp32/build-ESP32_GENERIC_C3"
+
+# IDFPY_FLAGS: "-DMICROPY_PY_UCOMPASS=1 -DMICROPY_PY_UTFT=1 -DMICROPY_PY_UGPS=1"
+# build  | bootloader  @0x000000    17584  (   15184 remaining)
+# build  | partitions  @0x008000     3072  (    1024 remaining)
+# build  | application @0x010000  1759072  (  272544 remaining)
+# build  | total                  1824608

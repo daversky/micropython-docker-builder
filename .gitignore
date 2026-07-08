@@ -1,4 +1,5 @@
 .idea
 build-*
-CUSTOM_MODULES/mpy_*/
-micropython/
+micrcropython/
+USER_C_MODULES/mpy_*
+debug/
